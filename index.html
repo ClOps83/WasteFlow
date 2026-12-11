@@ -2,7 +2,7 @@
 /* WasteFlow: print bag stickers on the centre's barcode label printer (one sticker per label) */
 (function(){
   var SIZES=[["a4","A4 paper (2 per row)"],["50x25","Barcode label 50 × 25 mm"],["38x25","Barcode label 38 × 25 mm"],["50x30","Barcode label 50 × 30 mm"],["76x51","Label 76 × 51 mm (3 × 2 in)"],["100x50","Label 100 × 50 mm"],["100x75","Label 100 × 75 mm"]];
-  function get(){try{return localStorage.getItem("wf_lbl")||"a4"}catch(e){return"a4"}}
+  function get(){try{return localStorage.getItem("wf_lbl")||"50x25"}catch(e){return"50x25"}}
   function put(v){try{localStorage.setItem("wf_lbl",v)}catch(e){}}
   function css(v){
     if(v==="a4")return"";
@@ -32,7 +32,7 @@
     SIZES.forEach(function(o){var e=document.createElement("option");e.value=o[0];e.textContent=o[1];s.appendChild(e)});
     s.value=get();s.onchange=function(){put(s.value);apply()};
     w.appendChild(s);
-    var h=document.createElement("small");h.style.cssText="font-weight:400;color:var(--muted,#667)";h.textContent="Choose the same label size as your barcode printer. The phone or computer remembers it.";
+    var h=document.createElement("small");h.style.cssText="font-weight:400;color:var(--muted,#667)";h.textContent="Barcode machine (TSC): 50 × 25 mm. Normal printer: choose A4. The phone or computer remembers it.";
     w.appendChild(h);b.insertAdjacentElement("afterend",w);
   }
   document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("#stkprint"))apply()},true);
