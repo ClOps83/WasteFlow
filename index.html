@@ -11,12 +11,12 @@
   function MOD(){var v=get(),w=v==="a4"?99:+v.split("x")[0];return 25.4/203*(w<45?2:3)}
   function bcsvg(id){var n=num(id);if(!n)return"";var b=bars(n),W=(b.n*MOD()).toFixed(3);
     return'<div class="stk-bc" style="line-height:0;text-align:center;padding:2px 0 0"><svg viewBox="0 0 '+b.n+' 1" preserveAspectRatio="none" shape-rendering="crispEdges" style="width:'+W+'mm;height:9mm" data-mm="'+W+'"><path d="'+b.d+'" fill="#000"/></svg></div>'}
-  function addBars(){document.querySelectorAll(".stk").forEach(function(s){if(s.querySelector(".stk-bc"))return;var id=s.querySelector(".stk-id");if(!id)return;var h=bcsvg(id.textContent);if(h)s.querySelector(".stk-b").insertAdjacentHTML("afterend",h)})}
+  function addBars(){document.querySelectorAll(".stk").forEach(function(s){if(s.querySelector(".stk-bc"))return;var nm=s.querySelector(".stk-t>b"),cs=s.querySelector(".stk-t span"),cb=cs&&cs.querySelector("b");if(nm)nm.textContent=cb?"Centre "+cb.textContent:"WasteFlow bag";var id=s.querySelector(".stk-id");if(!id)return;var h=bcsvg(id.textContent);if(h)s.querySelector(".stk-b").insertAdjacentHTML("afterend",h)})}
   document.addEventListener("input",function(e){if(e.target&&e.target.id==="bagq"){var c=unnum(e.target.value);if(c)e.target.value=c}},true);
   function get(){try{return localStorage.getItem("wf_lbl")||"50x25"}catch(e){return"50x25"}}
   function put(v){try{localStorage.setItem("wf_lbl",v)}catch(e){}}
   function css(v){
-    var B=".stk-t span:nth-of-type(5){display:none!important}";if(v==="a4")return B;
+    var B=".stk-t span:nth-of-type(5){display:none!important}.stk-id::before{content:\"Bag ID: \"}";if(v==="a4")return B;
     var p=v.split("x"),W=+p[0],H=+p[1],small=H<40,q=Math.max(10,Math.min(W*0.42,H-(small?9:20)));
     return B+"@media print{@page{size:"+W+"mm "+H+"mm;margin:0}"+
     "html,body{width:"+W+"mm!important;margin:0!important;padding:0!important}"+
