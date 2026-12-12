@@ -34,21 +34,22 @@
     (small?"#printarea .stk-t span:nth-of-type(1),#printarea .stk-t span:nth-of-type(n+4){display:none!important}#printarea .stk-t b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}#printarea .stk-t{flex-direction:row!important;flex-wrap:wrap;column-gap:2mm!important;align-items:baseline}#printarea .stk-t b{flex:0 0 100%}#printarea .stk-b{padding:0!important}":"")+
     "#printarea .stk-id{border-top:.3mm dashed #000!important;padding:.3mm 0 0!important;font-size:"+(small?6:7.5)+"pt!important;letter-spacing:0!important}}";
   }
-  function apply(){var s=document.getElementById("wf-label-css");if(!s){s=document.createElement("style");s.id="wf-label-css";document.head.appendChild(s)}s.textContent=css(get())}
+  var B0=".stk-t span:nth-of-type(5){display:none!important}.stk-id::before{content:\"Bag ID: \"}";
+  function apply(on){var s=document.getElementById("wf-label-css");if(!s){s=document.createElement("style");s.id="wf-label-css";document.head.appendChild(s)}s.textContent=on?css(get()):B0}
   function ui(){
     var b=document.getElementById("stkprint");if(!b||document.getElementById("wflbl"))return;
     var w=document.createElement("label");w.id="wflblw";w.style.cssText="display:flex;flex-direction:column;gap:4px;margin:10px 0 0;font-size:14px;font-weight:600";
     w.innerHTML='<span>Printer for stickers · <span class="ur-s">اسٹیکر کس پرنٹر پر</span></span>';
     var s=document.createElement("select");s.id="wflbl";s.style.cssText="min-height:48px;font-size:16px;border-radius:10px;padding:6px 10px";
     SIZES.forEach(function(o){var e=document.createElement("option");e.value=o[0];e.textContent=o[1];s.appendChild(e)});
-    s.value=get();s.onchange=function(){put(s.value);apply()};
+    s.value=get();s.onchange=function(){put(s.value);apply(false)};
     w.appendChild(s);
     var h=document.createElement("small");h.style.cssText="font-weight:400;color:var(--muted,#667)";h.textContent="Barcode machine (TSC): 50 × 25 mm. Normal printer: choose A4. The phone or computer remembers it.";
     w.appendChild(h);b.insertAdjacentElement("afterend",w);
   }
-  document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("#stkprint"))apply()},true);
+  document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("#stkprint")){apply(true);var off=function(){apply(false)};window.addEventListener("afterprint",off,{once:true});setTimeout(off,300000)}},true);
   new MutationObserver(function(){ui();addBars()}).observe(document.documentElement,{childList:true,subtree:true});
-  apply();ui();addBars();
+  apply(false);ui();addBars();
 })();
 </script>
 </body> </html> 
